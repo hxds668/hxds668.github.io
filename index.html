@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄潇 - 个人简历</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+
+  /* 头部 */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .header-content { position: relative; z-index: 1; }
+  .header h1 { font-size: 42px; font-weight: 700; margin-bottom: 8px; letter-spacing: 2px; }
+  .header .subtitle { font-size: 18px; color: #a8b2d1; margin-bottom: 20px; }
+  .header .info-grid { display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 14px; color: #ccd6f6; }
+  .header .info-grid a { color: #64ffda; text-decoration: none; }
+  .header .info-grid a:hover { text-decoration: underline; }
+
+  /* 通用卡片 */
+  .section { margin-bottom: 24px; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #0f3460;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 22px; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+  /* 教育 & 项目头部 */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-header h3 { font-size: 18px; font-weight: 600; color: #0f3460; }
+  .card-header .date { font-size: 14px; color: #8892b0; white-space: nowrap; }
+  .card-header .tag {
+    display: inline-block;
+    background: #e6f1ff;
+    color: #0f3460;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; font-size: 15px; color: #333; }
+  .card li:last-child { margin-bottom: 0; }
+
+  /* 技能标签 */
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: #f0f2f5;
+    color: #1a1a2e;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: #0f3460; color: #fff; }
+
+  /* 获奖 & 论文 */
+  .award-item, .pub-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .award-item:last-child, .pub-item:last-child { margin-bottom: 0; }
+  .award-badge {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: #0f3460;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .pub-badge {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: #64ffda;
+    color: #1a1a2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* 页脚 */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: #8892b0;
+    font-size: 14px;
+  }
+
+  /* 响应式 */
+  @media (max-width: 640px) {
+    .header { padding: 32px 24px; }
+    .header h1 { font-size: 28px; }
+    .header .info-grid { flex-direction: column; gap: 8px; }
+    .card { padding: 18px 20px; }
+    .card-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 头部 -->
+  <header class="header">
+    <div class="header-content">
+      <h1>黄潇</h1>
+      <p class="subtitle">深圳大学 · 电子信息专业 硕士在读</p>
+      <div class="info-grid">
+        <span>📧 18926614906@163.com</span>
+        <span>📱 18926614906</span>
+        <span>🎓 深圳大学</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 教育背景 -->
+  <section class="section">
+    <div class="section-title"><span class="icon">🎓</span> 教育背景</div>
+    <div class="card">
+      <div class="card-header">
+        <h3>深圳大学 · 电子信息专业 硕士</h3>
+        <span class="date">2022.09 - 至今</span>
+      </div>
+      <p style="margin-bottom:12px;color:#555;">
+        <strong>核心课程：</strong>信号与系统、通信原理、数字信号处理、信息论与编码、计算机网络
+      </p>
+      <p style="margin-bottom:8px;color:#555;"><strong>英语能力：</strong>CET-4 / CET-6，具备英文文献阅读与学术写作能力</p>
+    </div>
+  </section>
+
+  <!-- 专业技能 -->
+  <section class="section">
+    <div class="section-title"><span class="icon">🛠</span> 专业技能</div>
+    <div class="card">
+      <div class="skills-wrap">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C / C++</span>
+        <span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">NS-3</span>
+        <span class="skill-tag">STM32</span>
+        <span class="skill-tag">深度学习</span>
+        <span class="skill-tag">嵌入式开发</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 竞赛获奖 & 论文 -->
+  <section class="section">
+    <div class="section-title"><span class="icon">🏆</span> 荣誉 &amp; 论文</div>
+    <div class="card">
+      <div class="award-item">
+        <div class="award-badge">🏅</div>
+        <div>蓝桥杯全国软件和信息技术专业人才大赛（C/C++ B组）<strong>省级二等奖</strong>（2024）</div>
+      </div>
+      <div class="award-item">
+        <div class="award-badge">🏅</div>
+        <div>全国大学生电子设计竞赛（控制类）<strong>省级三等奖</strong>（2024）</div>
+      </div>
+      <div class="award-item">
+        <div class="award-badge">🏅</div>
+        <div>美国大学生数学建模竞赛（C题）<strong>H奖</strong>（2025）</div>
+      </div>
+      <div class="pub-item" style="margin-top:12px;padding-top:12px;border-top:1px solid #eee;">
+        <div class="pub-badge">📄</div>
+        <div>
+          <strong>Huang Xiao</strong>, et al. "Predicting Olympic Medal Counts: A Random Forest Regression with Monte Carlo Simulation Model." <em>ISCAIT 2025</em>, pp. 40–43. (EI Compendex 收录)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目经历 -->
+  <section class="section">
+    <div class="section-title"><span class="icon">💻</span> 项目经历</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><h3>基于深度学习的 Wi-Fi 网络性能预测模型研究</h3><span class="tag">毕业设计</span></div>
+        <span class="date">2026.01 - 2026.05</span>
+      </div>
+      <ul>
+        <li>结合 NS-3 网络仿真与深度学习，搭建 Wi-Fi 网络性能预测模型，构建通信网络仿真数据驱动建模框架</li>
+        <li>使用 NS-3 搭建仿真环境，构建多维参数实验场景，收集 Wi-Fi 吞吐量、延迟等核心数据，完成数据预处理与特征工程</li>
+        <li>基于 PyTorch 搭建 GNN 神经网络模型，实现网络性能高精度预测，分析网络参数与性能之间的非线性映射关系</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><h3>深度学习模型实践项目（CNN &amp; Transformer）</h3><span class="tag">深度学习实践</span></div>
+        <span class="date">2026.01 - 2026.02</span>
+      </div>
+      <ul>
+        <li>基于 PyTorch 实现 AlexNet、ResNet，完成图像分类任务的构建、训练与验证</li>
+        <li>基于 Transformer 架构在 WMT2014 英中翻译数据集上完成机器翻译任务，掌握注意力机制与编码器-解码器结构</li>
+        <li>对比 CNN 与 Transformer 在特征提取方式与应用场景上的差异，提升模型结构设计能力</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><h3>基于 STM32 的平衡小车控制系统</h3><span class="tag">个人独立项目</span></div>
+        <span class="date">2025.07 - 2025.08</span>
+      </div>
+      <ul>
+        <li>基于 STM32 开发两轮自平衡小车系统，完成系统架构设计与嵌入式软件开发</li>
+        <li>编写底层控制驱动，实现电机 PWM 调速、超声波与红外传感器数据采集及多传感器融合</li>
+        <li>设计并调试 PID 闭环控制算法，实现车体姿态稳定控制与动态响应优化</li>
+        <li>集成红外循迹传感器阵列，实现自动循迹功能；集成 HC-05 蓝牙模块实现手机端远程控制</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><h3>移动通信系统项目（蜂窝通信呼叫流程实践）</h3><span class="tag">课程项目</span></div>
+        <span class="date">2025.06 - 2025.07</span>
+      </div>
+      <ul>
+        <li>基于移动通信实验平台，完成终端接入、语音呼叫建立与释放过程验证</li>
+        <li>基于 AT 指令对 4G 通信模块进行控制，实现拨号、接听、挂机等业务流程</li>
+        <li>分析移动通信系统呼叫流程，理解终端注册、鉴权、业务建立及释放等关键协议交互机制</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 实习经历 -->
+  <section class="section">
+    <div class="section-title"><span class="icon">🏢</span> 实习经历</div>
+    <div class="card">
+      <div class="card-header">
+        <h3>深圳市众鑫信创科技有限公司 · 5G网络组网与优化实习</h3>
+        <span class="date">2025.06 - 2025.07</span>
+      </div>
+      <ul>
+        <li>参与 4G/5G NSA+SA 混合组网实验，完成网络拓扑规划及核心网与无线网协同配置</li>
+        <li>配置 N2/N3、S1、X2 等关键接口及 EN-DC 双连接，实现 LTE 锚点控制与跨站切换</li>
+        <li>开展 eMBB 速率测试、语音业务测试及链路性能测试，结合 Ping/Trace 进行网络故障定位与优化</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <p>&copy; 2026 黄潇 &middot; 个人简历</p>
+  </div>
+
+</div>
+
+</body>
+</html>
